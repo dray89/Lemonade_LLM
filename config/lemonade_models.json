@@ -1,0 +1,74 @@
+{
+  "models": {
+    "mistral_hybrid_7b": {
+      "lemonade-sdk-dev": "Mistral-7B-v0.3-Instruct-Hybrid",
+      "lemonade-api": "amd/Mistral-7B-Instruct-v0.3-awq-g128-int4-asym-fp16-onnx-hybrid",
+      "recipe": "oga-hybrid",
+      "return_tensors": "pt"
+    },
+    "qwen_npu_7b": {
+      "lemonade-sdk-dev": "Qwen-2.5-7B-Instruct",
+      "lemonade-api": "amd/Qwen2.5-7B-Instruct-awq-g128-int4-asym-bf16-onnx-ryzen-strix",
+      "recipe": "oga-npu",
+      "return_tensors": "np"
+    },
+
+    "Qwen-2.5-7B-Instruct-Hybrid": {
+      "lemonade-sdk-dev": "Qwen-2.5-7B-Instruct",
+      "lemonade-api": "amd/Qwen2.5-7B-Instruct-awq-uint4-asym-g128-lmhead-g32-fp16-onnx-hybrid",
+      "recipe": "oga-hybrid",
+      "return_tensors": "pt"
+
+    },
+    "mistral_npu_7b": {
+      "lemonade-sdk-dev": "Mistral-7B-v0.3-Instruct",
+      "lemonade-api": "amd/Mistral-7B-Instruct-v0.3-awq-g128-int4-asym-bf16-onnx-ryzen-strix",
+      "recipe": "oga-npu",
+      "return_tensors": "np"
+    },
+    "phi_npu": {
+      "lemonade-sdk-dev": "Phi-3.5-Mini-Instruct",
+      "lemonade-api": "amd/Phi-3.5-mini-instruct-awq-g128-int4-asym-bf16-onnx-ryzen-strix",
+      "recipe": "oga-npu",
+      "return_tensors": "np"
+    },
+    "deepseek_npu_8b": {
+      "lemonade-sdk-dev": "DeepSeek-R1-Distill-Llama-8B",
+      "lemonade-api": "amd/DeepSeek-R1-Distill-Llama-8B-awq-g128-int4-asym-bf16-onnx-ryzen-strix",
+      "recipe": "oga-npu",
+      "return_tensors": "np"
+
+    },
+
+    "DeepSeek-R1-Distill-Llama-8B-Hybrid": {
+      "lemonade-sdk-dev": "DeepSeek-R1-Distill-Llama-8B-Hybrid",
+      "lemonade-api": "amd/DeepSeek-R1-Distill-Llama-8B-awq-asym-uint4-g128-lmhead-onnx-hybrid",
+      "recipe": "oga-hybrid",
+      "return_tensors": "np"
+
+    },
+
+
+    "DeepSeek-R1-Distill-Llama-8B-NPU": {
+      "lemonade-sdk-dev": "DeepSeek-R1-Distill-Llama-8B-NPU",
+      "lemonade-api": "amd/DeepSeek-R1-Distill-Llama-8B-awq-g128-int4-asym-bf16-onnx-ryzen-strix",
+      "recipe": "oga-npu",
+      "return_tensors": "np"
+    },
+
+    "Llama-3.1-8B-Instruct-Hybrid": {
+      "lemonade-sdk-dev": "Llama-3.1-8B-Instruct-Hybrid",
+      "lemonade-api": "amd/Llama-3.1-8B-Instruct-awq-asym-uint4-g128-lmhead-onnx-hybrid",
+      "recipe": "oga-hybrid",
+      "return_tensors": "np"
+
+    },
+
+    "Llama-xLAM-2-8b-fc-r-Hybrid": {
+      "lemonade-sdk-dev": "Llama-xLAM-2-8b-fc-r-Hybrid",
+      "lemonade-api": "amd/Llama-xLAM-2-8b-fc-r-awq-g128-int4-asym-bfp16-onnx-hybrid",
+      "recipe": "oga-hybrid",
+      "return_tensors": "np"
+    }
+  }
+}

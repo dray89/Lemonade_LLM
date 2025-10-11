@@ -1,0 +1,100 @@
+{
+  "models": {
+    "mistral_hybrid_7b": {
+      "lemonade-sdk-dev": "Mistral-7B-v0.3-Instruct-Hybrid",
+      "lemonade-api": "amd/Mistral-7B-Instruct-v0.3-awq-g128-int4-asym-fp16-onnx-hybrid",
+      "recipe": "oga-hybrid",
+      "return_tensors": "pt"
+    },
+    "qwen_npu_7b": {
+      "lemonade-sdk-dev": "Qwen-2.5-7B-Instruct",
+      "lemonade-api": "amd/Qwen2.5-7B-Instruct-awq-g128-int4-asym-bf16-onnx-ryzen-strix",
+      "recipe": "oga-npu",
+      "return_tensors": "np"
+    },
+    "Qwen-2.5-7B-Instruct-Hybrid": {
+      "lemonade-sdk-dev": "Qwen-2.5-7B-Instruct",
+      "lemonade-api": "amd/Qwen2.5-7B-Instruct-awq-uint4-asym-g128-lmhead-g32-fp16-onnx-hybrid",
+      "recipe": "oga-hybrid",
+      "return_tensors": "pt"
+    },
+    "mistral_npu_7b": {
+      "lemonade-sdk-dev": "Mistral-7B-v0.3-Instruct",
+      "lemonade-api": "amd/Mistral-7B-Instruct-v0.3-awq-g128-int4-asym-bf16-onnx-ryzen-strix",
+      "recipe": "oga-npu",
+      "return_tensors": "np"
+    },
+    "phi_npu": {
+      "lemonade-sdk-dev": "Phi-3.5-Mini-Instruct",
+      "lemonade-api": "amd/Phi-3.5-mini-instruct-awq-g128-int4-asym-bf16-onnx-ryzen-strix",
+      "recipe": "oga-npu",
+      "return_tensors": "np"
+    },
+    "deepseek_npu_8b": {
+      "lemonade-sdk-dev": "DeepSeek-R1-Distill-Llama-8B",
+      "lemonade-api": "amd/DeepSeek-R1-Distill-Llama-8B-awq-g128-int4-asym-bf16-onnx-ryzen-strix",
+      "recipe": "oga-npu",
+      "return_tensors": "np"
+    },
+    "DeepSeek-R1-Distill-Llama-8B-Hybrid": {
+      "lemonade-sdk-dev": "DeepSeek-R1-Distill-Llama-8B-Hybrid",
+      "lemonade-api": "amd/DeepSeek-R1-Distill-Llama-8B-awq-asym-uint4-g128-lmhead-onnx-hybrid",
+      "recipe": "oga-hybrid",
+      "return_tensors": "np"
+    },
+    "DeepSeek-R1-Distill-Llama-8B-NPU": {
+      "lemonade-sdk-dev": "DeepSeek-R1-Distill-Llama-8B-NPU",
+      "lemonade-api": "amd/DeepSeek-R1-Distill-Llama-8B-awq-g128-int4-asym-bf16-onnx-ryzen-strix",
+      "recipe": "oga-npu",
+      "return_tensors": "np"
+    },
+    "Llama-3.1-8B-Instruct-Hybrid": {
+      "lemonade-sdk-dev": "Llama-3.1-8B-Instruct-Hybrid",
+      "lemonade-api": "amd/Llama-3.1-8B-Instruct-awq-asym-uint4-g128-lmhead-onnx-hybrid",
+      "recipe": "oga-hybrid",
+      "return_tensors": "np"
+    },
+    "Llama-xLAM-2-8b-fc-r-Hybrid": {
+      "lemonade-sdk-dev": "Llama-xLAM-2-8b-fc-r-Hybrid",
+      "lemonade-api": "amd/Llama-xLAM-2-8b-fc-r-awq-g128-int4-asym-bfp16-onnx-hybrid",
+      "recipe": "oga-hybrid",
+      "return_tensors": "np"
+    },
+    "Qwen-2.5-7B-Instruct-NPU": {
+      "lemonade-api": "amd/Qwen2.5-7B-Instruct-awq-g128-int4-asym-bf16-onnx-ryzen-strix"
+    },
+    "Mistral-7B-v0.3-Instruct-NPU": {
+      "lemonade-api": "amd/Mistral-7B-Instruct-v0.3-awq-g128-int4-asym-bf16-onnx-ryzen-strix"
+    },
+    "Phi-3.5-Mini-Instruct-NPU": {
+      "lemonade-api": "amd/Phi-3.5-mini-instruct-awq-g128-int4-asym-bf16-onnx-ryzen-strix"
+    },
+    "qwen_hybrid": {
+      "lemonade-api": "amd/Qwen2.5-0.5B-Instruct-awq-g128-int4-asym-fp16-onnx-hybrid"
+    },
+    "qwen_hybrid_3b": {
+      "lemonade-api": "amd/Qwen2.5-3B-Instruct-awq-uint4-asym-g128-lmhead-g32-fp16-onnx-hybrid"
+    },
+    "llama_hybrid_8b": {
+      "lemonade-api": "amd/Llama-3.1-8B-Instruct-awq-asym-uint4-g128-lmhead-onnx-hybrid"
+    },
+    "phi_hybrid": {
+      "lemonade-api": "amd/Phi-3-mini-4k-instruct-awq-g128-int4-asym-fp16-onnx-hybrid"
+    },
+    "gemma_hybrid": {
+      "lemonade-api": "amd/Gemma-2-2b-it-awq-g128-int4-asym-fp16-onnx-hybrid"
+    },
+    "Mistral-7B-v0.3-Instruct-Hybrid": {
+      "lemonade-api": "amd/Mistral-7B-Instruct-v0.3-awq-g128-int4-asym-fp16-onnx-hybrid"
+    },
+    "Qwen-1.5-7B-Chat-CPU": {
+      "lemonade-api": "amd/Qwen1.5-7B-Chat_uint4_asym_g128_float16_onnx_cpu"
+    },
+    "DeepSeek-R1-Distill-Llama-8B-CPU": {
+      "lemonade-api": "amd/DeepSeek-R1-Distill-Llama-8B-awq-asym-uint4-g128-lmhead-onnx-cpu"
+    },
+    "DeepSeek-R1-Distill-Qwen-7B-CPU": {
+      "lemonade-api": "amd/DeepSeek-R1-Distill-Llama-8B-awq-asym-uint4-g128-lmhead-onnx-cpu"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "default_base_path": "C:/Users/debra/video_business/ai_video_generator/models",
+  "model_directories": {
+    "Phi-3.5": "C:/Users/debra/video_business/ai_video_generator/models/Hybrid/Phi-3.5",
+    "Llama-3.1-8B": "C:/Users/debra/video_business/ai_video_generator/models/Hybrid/Llama-3.1-8B",
+    "Mistral-7B": "C:/Users/debra/video_business/ai_video_generator/models/Hybrid/Mistral-7B",
+    "CodeLlama": "C:/Users/debra/video_business/ai_video_generator/models/Hybrid/CodeLlama",
+    "DeepSeek": "C:/Users/debra/video_business/ai_video_generator/models/Hybrid/DeepSeek",
+    "Qwen": "C:/Users/debra/video_business/ai_video_generator/models/Hybrid/Qwen",
+    "Phi-NPU": "C:/Users/debra/video_business/ai_video_generator/models/NPU/Phi-3.5", 
+    "Llama-NPU": "C:/Users/debra/video_business/ai_video_generator/models/NPU/Llama", 
+    "Mistral-NPU": "C:/Users/debra/video_business/ai_video_generator/models/NPU/Mistral",
+    "DeepSeek-NPU": "C:/Users/debra/video_business/ai_video_generator/models/NPU/DeepSeek",
+    "Qwen-NPU": "C:/Users/debra/video_business/ai_video_generator/models/NPU/Qwen"
+  },
+  "model_filenames": {
+    "Phi-3.5": "Phi-3.5-mini-instruct_jit.onnx",
+    "Llama-3.1-8B": "Llama-3.1-8B-instruct_jit.onnx",
+    "Mistral-7B": "Mistral-7B-Instruct-v0.3_jit.onnx",
+    "CodeLlama": "CodeLlama-7b-instruct-g128_jit.onnx",
+    "DeepSeek": "DeepSeek-R1-Distill-Llama-8B.onnx",
+    "Qwen": "Qwen2.5-7B-Instruct_jit.onnx",
+    "Phi-NPU": "model.onnx",
+    "Llama-NPU": "model.onnx",
+    "Mistral-NPU": "model.onnx",
+    "DeepSeek-NPU": "model.onnx",
+    "Qwen-NPU": "model.onnx"
+  }
+}
+
