@@ -26,19 +26,15 @@ try:
 except Exception: 
     yaml = None
 
-from pydantic_config_loader import LoadConfig
+
 from typing_extensions import Annotated
 from pydantic import (
-    Strict,             # See https://docs.pydantic.dev/latest/concepts/strict_mode/#using-the-strict-metadata-class
+    model_validator,   # Decorator for custom validation methods (pre=True/after)
     BaseModel,          # Core typed data model with validation and serialization
     ConfigDict,         # v2 model config (assign to `model_config` for env prefix, extra, etc.)
     ValidationError,    # Exception raised on validation failures (.errors() for details)
     Field,              # Field metadata: default, alias, examples, constraints, repr=False
     AliasChoices,       # Allow multiple input aliases for one field when parsing
-    AmqpDsn,            # DSN type for AMQP, validates scheme/host/port and dumps as string in JSON
-    ImportString,       # Validate and import a dotted path, stores the imported object
-    PostgresDsn,        # DSN type for PostgreSQL, validated and JSON-serialized as string
-    RedisDsn,           # DSN type for Redis, validated and JSON-serialized as string
     SecretStr,          # Secret string with masked repr and masked JSON dump
     TypeAdapter,        # Validate/serialize arbitrary types without defining a BaseModel
 )
@@ -78,7 +74,7 @@ class CLICommand(BaseModel):
         print(f'Cloning from "{self.repository}" into "{self.directory}" (branch: {self.branch}, depth: {self.depth})')
 
 
-class ApplicationConfig(BaseSettings):
+class UserConfig(BaseSettings):
     """
     Core application configuration demonstrating most Pydantic features.
 
@@ -99,11 +95,7 @@ class ApplicationConfig(BaseSettings):
 
     """
     MODEL_NAME: str
-    GENAI_CONFIG_PATH: str
-
     PROMPT_FILE_PATH: str | bytes | os.PathLike
-
-    SYSTEM_INSTRUCTIONS_FILE_PATH: str | bytes | os.PathLike
 
     # Put in your own model parameters here
     TEMPERATURE: float
@@ -113,7 +105,7 @@ class ApplicationConfig(BaseSettings):
     EARLY_STOPPING: bool
     NO_REPEAT_NGRAM_SIZE: int
     NUM_BEAMS: int
-    PAST_PRESENT_SHARE_BUFFER: bool
+    PAST_PRESENT_SHARE_BUFFER: float
     MIN_LENGTH: int
     MAX_NEW_TOKENS: int
     MAX_LENGTH: int
@@ -121,15 +113,15 @@ class ApplicationConfig(BaseSettings):
     # =========================================================================
     # Authentication & Security (with aliases)
     # =========================================================================
-    auth_token: str = Field(default='default-token', validation_alias='my_auth_key')
-    api_key: str = Field(default='default-key', alias='my_api_key')
+    #auth_token: str = Field(default='default-token', validation_alias='my_auth_key')
+    #api_key: str = Field(default='default-key', alias='my_api_key')
 
     # =========================================================================
     # Model Configuration
     # =========================================================================
     model_config = SettingsConfigDict(
-        env_prefix='APP_',
-        env_nested_delimiter='__',
+        #env_prefix='APP_',
+        #env_nested_delimiter='__',
         case_sensitive=True,
         str_max_length=500,
         revalidate_instances='always',

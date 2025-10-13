@@ -20,13 +20,13 @@ from datetime import datetime
 from enum import Enum
 from typing import Dict, Any, Optional, Type, Union, TypeVar
 from types import ModuleType
+from config_manager import UserConfig
 
 ConfigT = TypeVar('ConfigT', bound='LoadConfig')
 
 
 __all__ = [
     'LoadConfig'
-
 ]
 
 class LoadConfig:
@@ -46,7 +46,7 @@ class LoadConfig:
         value = config.get("key", default_value)
     """
 
-    def __init__(self, config_file_path: Union[str | bytes | os.PathLike]):
+    def __init__(self, config_file_path: Union[str, bytes, os.PathLike]):
         """
         Initialize the Config object with a configuration file.
 
@@ -60,10 +60,10 @@ class LoadConfig:
             TypeError: If config_file_path is not a string, bytes, or PathLike object
         """
         self.config_file_path: Union[str, bytes, os.PathLike] = config_file_path
-        self.config: Dict[str, Any] = self.load(config_file_path)
+        self._raw_config: Dict[str, Any] = self.load(config_file_path)
         self.timestamp: str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         self.date: str = datetime.now().strftime("%Y-%m-%d")
-
+        self.config = UserConfig(**self._raw_config)
 
     def _check_file_path(self, config_file_path: Union[str, bytes, os.PathLike]) -> bool:
         """
@@ -147,16 +147,12 @@ class LoadConfig:
 
         if file_ext == '.py':
             return self._load_python(config_file_path)
-        elif file_ext in ['.yaml', '.yml']:
-            return self._load_yaml(config_file_path)
-        elif file_ext == '.toml':
-            return self._load_toml(config_file_path)
         elif file_ext == '.json':
             return self._load_json(config_file_path)
-
+        
         raise ValueError(f"Unsupported config file extension: {file_ext}")
 
-    def _load_python(self, config_file_path: Union[str | bytes | os.PathLike]) -> Dict[str, Any]:
+    def _load_python(self, config_file_path: Union[str , bytes , os.PathLike]) -> Dict[str, Any]:
         """
         Load a Python configuration file as a module and extract its variables.
 
@@ -402,71 +398,4 @@ class LoadConfig:
             raise ValueError(f"Invalid JSON in {file_path}: {e}") from e
         except Exception as e:
             raise IOError(f"Failed to load JSON config file: {file_path}") from e
-
-    def _load_yaml(self, file_path: Path) -> Dict[str, Any]:
-        """
-        Load a YAML configuration file.
-
-        Args:
-            file_path: Path to the .yaml or .yml file
-
-        Returns:
-            Dictionary of configuration data
-
-        Raises:
-            ImportError: If PyYAML is not installed
-            ValueError: If YAML is invalid (wraps YAMLError)
-            IOError: If file cannot be read or other issues occur
-        """
-        try:
-            import yaml
-        except ImportError:
-            raise ImportError(
-                "PyYAML is required to load YAML files. "
-                "Install it with: pip install pyyaml"
-            )
-
-        try:
-            with open(file_path, 'r', encoding='utf-8') as f:
-                return yaml.safe_load(f) or {}
-        except yaml.YAMLError as e:
-            raise ValueError(f"Invalid YAML in {file_path}: {e}") from e
-        except Exception as e:
-            raise IOError(f"Failed to load YAML config file: {file_path}") from e
-
-    def _load_toml(self, file_path: Path) -> Dict[str, Any]:
-        """
-        Load a TOML configuration file.
-
-        Args:
-            file_path: Path to the .toml file
-
-        Returns:
-            Dictionary of configuration data
-
-        Raises:
-            ImportError: If tomllib (Python 3.11+) or tomli (Python < 3.11) is not available
-            ValueError: If TOML is invalid or cannot be parsed
-            IOError: If file cannot be read
-        """
-        try:
-            # Python 3.11+ has tomllib built-in
-            import tomllib
-        except ImportError:
-            try:
-                # Fallback to tomli for Python < 3.11
-                import tomli as tomllib
-
-            except ImportError:
-                raise ImportError(
-                    "tomli is required to load TOML files on Python < 3.11. "
-                    "Install it with: pip install tomli"
-                )
-
-        try:
-            with open(file_path, 'rb') as f:
-                return tomllib.load(f)
-        except Exception as e:
-            raise ValueError(f"Invalid TOML in {file_path}: {e}") from e
-
 
