@@ -1,282 +1,344 @@
-[
-    {
-        "category": "\ud83d\udd25 Hot Models",
-        "model_name": "Qwen3-4B-Instruct-2507-GGUF",
-        "url_link": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF"
-    },
-    {
-        "category": "\ud83d\udd25 Hot Models",
-        "model_name": "Qwen3-Coder-30B-A3B-Instruct-GGUF",
-        "url_link": "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF"
-    },
-    {
-        "category": "\ud83d\udd25 Hot Models",
-        "model_name": "Gemma-3-4b-it-GGUF",
-        "url_link": "https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF"
-    },
-    {
-        "category": "\ud83d\udd25 Hot Models",
-        "model_name": "gpt-oss-120b-mxfp-GGUF",
-        "url_link": "https://huggingface.co/ggml-org/gpt-oss-120b-GGUF"
-    },
-    {
-        "category": "\ud83d\udd25 Hot Models",
-        "model_name": "gpt-oss-20b-mxfp4-GGUF",
-        "url_link": "https://huggingface.co/ggml-org/gpt-oss-20b-GGUF"
-    },
-    {
-        "category": "\ud83d\udd25 Hot Models",
-        "model_name": "Gemma-3-4b-it-FLM",
-        "url_link": null
-    },
-    {
-        "category": "\ud83d\udd25 Hot Models",
-        "model_name": "Qwen3-4B-Instruct-2507-FLM",
-        "url_link": null
-    },
-    {
+{
+    "Qwen3-4B-Instruct-2507-GGUF": {
+        "Checkpoint": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
         "category": "GGUF",
-        "model_name": "Qwen3-0.6B-GGUF",
-        "url_link": "https://huggingface.co/unsloth/Qwen3-0.6B-GGUF"
+        "GGUF Variant": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+        "Recipe": "llamacpp",
+        "Labels": "hot",
+        "Size (GB)": 2.5
     },
-    {
+    "Qwen3-Coder-30B-A3B-Instruct-GGUF": {
+        "Checkpoint": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
         "category": "GGUF",
-        "model_name": "Qwen3-1.7B-GGUF",
-        "url_link": "https://huggingface.co/unsloth/Qwen3-1.7B-GGUF"
+        "GGUF Variant": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+        "Recipe": "llamacpp",
+        "Labels": "coding, tool-calling, hot",
+        "Size (GB)": 18.6
     },
-    {
+    "Gemma-3-4b-it-GGUF": {
+        "Checkpoint": "ggml-org/gemma-3-4b-it-GGUF",
         "category": "GGUF",
-        "model_name": "Qwen3-4B-GGUF",
-        "url_link": "https://huggingface.co/unsloth/Qwen3-4B-GGUF"
+        "GGUF Variant": "Q4_K_M",
+        "Mmproj": "mmproj-model-f16.gguf",
+        "Recipe": "llamacpp",
+        "Labels": "hot, vision",
+        "Size (GB)": 3.61
     },
-    {
+    "gpt-oss-120b-mxfp-GGUF": {
+        "Checkpoint": "ggml-org/gpt-oss-120b-GGUF",
         "category": "GGUF",
-        "model_name": "Qwen3-8B-GGUF",
-        "url_link": "https://huggingface.co/unsloth/Qwen3-8B-GGUF"
+        "GGUF Variant": "*",
+        "Recipe": "llamacpp",
+        "Labels": "hot, reasoning, tool-calling",
+        "Size (GB)": 63.3
     },
-    {
+    "gpt-oss-20b-mxfp4-GGUF": {
+        "Checkpoint": "ggml-org/gpt-oss-20b-GGUF",
         "category": "GGUF",
-        "model_name": "DeepSeek-Qwen3-8B-GGUF",
-        "url_link": "https://huggingface.co/unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF"
+        "Recipe": "llamacpp",
+        "Labels": "hot, reasoning, tool-calling",
+        "Size (GB)": 12.1
     },
-    {
+    "Gemma-3-4b-it-FLM": {
+        "Checkpoint": "gemma3:4b",
+        "category": "FastFlowLM (NPU)",
+        "Recipe": "flm",
+        "Labels": "hot, vision",
+        "Size (GB)": 5.26
+    },
+    "Qwen3-4B-Instruct-2507-FLM": {
+        "Checkpoint": "qwen3-it:4b",
+        "category": "FastFlowLM (NPU)",
+        "Recipe": "flm",
+        "Labels": "hot",
+        "Size (GB)": 3.07
+    },
+    "Qwen3-0.6B-GGUF": {
+        "Checkpoint": "unsloth/Qwen3-0.6B-GGUF",
         "category": "GGUF",
-        "model_name": "Qwen3-14B-GGUF",
-        "url_link": "https://huggingface.co/unsloth/Qwen3-14B-GGUF"
+        "GGUF Variant": "Q4_0",
+        "Recipe": "llamacpp",
+        "Labels": "reasoning",
+        "Size (GB)": 0.38
     },
-    {
+    "Qwen3-1.7B-GGUF": {
+        "Checkpoint": "unsloth/Qwen3-1.7B-GGUF",
         "category": "GGUF",
-        "model_name": "Qwen3-4B-Instruct-2507-GGUF",
-        "url_link": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF"
+        "GGUF Variant": "Q4_0",
+        "Recipe": "llamacpp",
+        "Labels": "reasoning",
+        "Size (GB)": 1.06
     },
-    {
+    "Qwen3-4B-GGUF": {
+        "Checkpoint": "unsloth/Qwen3-4B-GGUF",
         "category": "GGUF",
-        "model_name": "Qwen3-30B-A3B-GGUF",
-        "url_link": "https://huggingface.co/unsloth/Qwen3-30B-A3B-GGUF"
+        "GGUF Variant": "Q4_0",
+        "Recipe": "llamacpp",
+        "Labels": "reasoning",
+        "Size (GB)": 2.38
     },
-    {
+    "Qwen3-8B-GGUF": {
+        "Checkpoint": "unsloth/Qwen3-8B-GGUF",
         "category": "GGUF",
-        "model_name": "Qwen3-30B-A3B-Instruct-2507-GGUF",
-        "url_link": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF"
+        "GGUF Variant": "Q4_1",
+        "Recipe": "llamacpp",
+        "Labels": "reasoning",
+        "Size (GB)": 5.25
     },
-    {
+    "DeepSeek-Qwen3-8B-GGUF": {
+        "Checkpoint": "unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF",
         "category": "GGUF",
-        "model_name": "Qwen3-Coder-30B-A3B-Instruct-GGUF",
-        "url_link": "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF"
+        "GGUF Variant": "Q4_1",
+        "Recipe": "llamacpp",
+        "Labels": "reasoning",
+        "Size (GB)": 5.25
     },
-    {
+    "Qwen3-14B-GGUF": {
+        "Checkpoint": "unsloth/Qwen3-14B-GGUF",
         "category": "GGUF",
-        "model_name": "Gemma-3-4b-it-GGUF",
-        "url_link": "https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF"
+        "GGUF Variant": "Q4_0",
+        "Recipe": "llamacpp",
+        "Labels": "reasoning",
+        "Size (GB)": 8.54
     },
-    {
+    "Qwen3-30B-A3B-GGUF": {
+        "Checkpoint": "unsloth/Qwen3-30B-A3B-GGUF",
         "category": "GGUF",
-        "model_name": "Qwen2.5-VL-7B-Instruct-GGUF",
-        "url_link": "https://huggingface.co/ggml-org/Qwen2.5-VL-7B-Instruct-GGUF"
+        "GGUF Variant": "Q4_0",
+        "Recipe": "llamacpp",
+        "Labels": "reasoning",
+        "Size (GB)": 17.4
     },
-    {
+    "Qwen3-30B-A3B-Instruct-2507-GGUF": {
+        "Checkpoint": "unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF",
         "category": "GGUF",
-        "model_name": "Llama-4-Scout-17B-16E-Instruct-GGUF",
-        "url_link": "https://huggingface.co/unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF"
+        "GGUF Variant": "Qwen3-30B-A3B-Instruct-2507-Q4_0.gguf",
+        "Recipe": "llamacpp",
+        "Size (GB)": 17.4
     },
-    {
+    "Qwen2.5-VL-7B-Instruct-GGUF": {
+        "Checkpoint": "ggml-org/Qwen2.5-VL-7B-Instruct-GGUF",
         "category": "GGUF",
-        "model_name": "nomic-embed-text-v1-GGUF",
-        "url_link": "https://huggingface.co/nomic-ai/nomic-embed-text-v1-GGUF"
+        "GGUF Variant": "Q4_K_M",
+        "Mmproj": "mmproj-Qwen2.5-VL-7B-Instruct-f16.gguf",
+        "Recipe": "llamacpp",
+        "Labels": "vision",
+        "Size (GB)": 4.68
     },
-    {
+    "Llama-4-Scout-17B-16E-Instruct-GGUF": {
+        "Checkpoint": "unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF",
         "category": "GGUF",
-        "model_name": "nomic-embed-text-v2-moe-GGUF",
-        "url_link": "https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe-GGUF"
+        "GGUF Variant": "Q4_K_S",
+        "Mmproj": "mmproj-F16.gguf",
+        "Recipe": "llamacpp",
+        "Labels": "vision",
+        "Size (GB)": 61.5
     },
-    {
+    "nomic-embed-text-v1-GGUF": {
+        "Checkpoint": "nomic-ai/nomic-embed-text-v1-GGUF",
         "category": "GGUF",
-        "model_name": "bge-reranker-v2-m3-GGUF",
-        "url_link": "https://huggingface.co/pqnet/bge-reranker-v2-m3-Q8_0-GGUF"
+        "GGUF Variant": "Q4_K_S",
+        "Recipe": "llamacpp",
+        "Labels": "embeddings",
+        "Size (GB)": 0.0781
     },
-    {
+    "nomic-embed-text-v2-moe-GGUF": {
+        "Checkpoint": "nomic-ai/nomic-embed-text-v2-moe-GGUF",
         "category": "GGUF",
-        "model_name": "Devstral-Small-2507-GGUF",
-        "url_link": "https://huggingface.co/mistralai/Devstral-Small-2507_gguf"
+        "GGUF Variant": "Q8_0",
+        "Recipe": "llamacpp",
+        "Labels": "embeddings",
+        "Size (GB)": 0.51
     },
-    {
+    "bge-reranker-v2-m3-GGUF": {
+        "Checkpoint": "pqnet/bge-reranker-v2-m3-Q8_0-GGUF",
         "category": "GGUF",
-        "model_name": "Qwen2.5-Coder-32B-Instruct-GGUF",
-        "url_link": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct-GGUF"
+        "Recipe": "llamacpp",
+        "Labels": "reranking",
+        "Size (GB)": 0.53
     },
-    {
+    "Devstral-Small-2507-GGUF": {
+        "Checkpoint": "mistralai/Devstral-Small-2507_gguf",
         "category": "GGUF",
-        "model_name": "gpt-oss-120b-mxfp-GGUF",
-        "url_link": "https://huggingface.co/ggml-org/gpt-oss-120b-GGUF"
+        "GGUF Variant": "Q4_K_M",
+        "Recipe": "llamacpp",
+        "Labels": "coding, tool-calling",
+        "Size (GB)": 14.3
     },
-    {
+    "Qwen2.5-Coder-32B-Instruct-GGUF": {
+        "Checkpoint": "Qwen/Qwen2.5-Coder-32B-Instruct-GGUF",
         "category": "GGUF",
-        "model_name": "gpt-oss-20b-mxfp4-GGUF",
-        "url_link": "https://huggingface.co/ggml-org/gpt-oss-20b-GGUF"
+        "GGUF Variant": "Q4_K_M",
+        "Recipe": "llamacpp",
+        "Labels": "coding",
+        "Size (GB)": 19.85
     },
-    {
+    "GLM-4.5-Air-UD-Q4K-XL-GGUF": {
+        "Checkpoint": "unsloth/GLM-4.5-Air-GGUF",
         "category": "GGUF",
-        "model_name": "GLM-4.5-Air-UD-Q4K-XL-GGUF",
-        "url_link": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF"
+        "GGUF Variant": "UD-Q4_K_XL",
+        "Recipe": "llamacpp",
+        "Labels": "reasoning",
+        "Size (GB)": 73.1
     },
-    {
+    "Llama-3.2-1B-Instruct-Hybrid": {
+        "Checkpoint": "amd/Llama-3.2-1B-Instruct-awq-g128-int4-asym-fp16-onnx-hybrid",
         "category": "Ryzen AI Hybrid (NPU+GPU)",
-        "model_name": "Llama-3.2-1B-Instruct-Hybrid",
-        "url_link": "https://huggingface.co/amd/Llama-3.2-1B-Instruct-awq-g128-int4-asym-fp16-onnx-hybrid"
+        "Recipe": "oga-hybrid",
+        "Size (GB)": 1.75
     },
-    {
+    "Llama-3.2-3B-Instruct-Hybrid": {
+        "Checkpoint": "amd/Llama-3.2-3B-Instruct-awq-g128-int4-asym-fp16-onnx-hybrid",
         "category": "Ryzen AI Hybrid (NPU+GPU)",
-        "model_name": "Llama-3.2-3B-Instruct-Hybrid",
-        "url_link": "https://huggingface.co/amd/Llama-3.2-3B-Instruct-awq-g128-int4-asym-fp16-onnx-hybrid"
+        "Recipe": "oga-hybrid",
+        "Size (GB)": 3.97
     },
-    {
+    "Phi-3-Mini-Instruct-Hybrid": {
+        "Checkpoint": "amd/Phi-3-mini-4k-instruct-awq-g128-int4-asym-fp16-onnx-hybrid",
         "category": "Ryzen AI Hybrid (NPU+GPU)",
-        "model_name": "Phi-3-Mini-Instruct-Hybrid",
-        "url_link": "https://huggingface.co/amd/Phi-3-mini-4k-instruct-awq-g128-int4-asym-fp16-onnx-hybrid"
+        "Recipe": "oga-hybrid",
+        "Size (GB)": 3.89
     },
-    {
+    "Qwen-1.5-7B-Chat-Hybrid": {
+        "Checkpoint": "amd/Qwen1.5-7B-Chat-awq-g128-int4-asym-fp16-onnx-hybrid",
         "category": "Ryzen AI Hybrid (NPU+GPU)",
-        "model_name": "Qwen-1.5-7B-Chat-Hybrid",
-        "url_link": "https://huggingface.co/amd/Qwen1.5-7B-Chat-awq-g128-int4-asym-fp16-onnx-hybrid"
+        "Recipe": "oga-hybrid",
+        "Size (GB)": 8.22
     },
-    {
+    "Qwen-2.5-7B-Instruct-Hybrid": {
+        "Checkpoint": "amd/Qwen2.5-7B-Instruct-awq-uint4-asym-g128-lmhead-g32-fp16-onnx-hybrid",
         "category": "Ryzen AI Hybrid (NPU+GPU)",
-        "model_name": "Qwen-2.5-7B-Instruct-Hybrid",
-        "url_link": "https://huggingface.co/amd/Qwen2.5-7B-Instruct-awq-uint4-asym-g128-lmhead-g32-fp16-onnx-hybrid"
+        "Recipe": "oga-hybrid",
+        "Size (GB)": 8.42
     },
-    {
+    "Qwen-2.5-3B-Instruct-Hybrid": {
+        "Checkpoint": "amd/Qwen2.5-3B-Instruct-awq-uint4-asym-g128-lmhead-g32-fp16-onnx-hybrid",
         "category": "Ryzen AI Hybrid (NPU+GPU)",
-        "model_name": "Qwen-2.5-3B-Instruct-Hybrid",
-        "url_link": "https://huggingface.co/amd/Qwen2.5-3B-Instruct-awq-uint4-asym-g128-lmhead-g32-fp16-onnx-hybrid"
+        "Recipe": "oga-hybrid",
+        "Size (GB)": 3.84
     },
-    {
+    "Qwen-2.5-1.5B-Instruct-Hybrid": {
+        "Checkpoint": "amd/Qwen2.5-1.5B-Instruct-awq-uint4-asym-g128-lmhead-g32-fp16-onnx-hybrid",
         "category": "Ryzen AI Hybrid (NPU+GPU)",
-        "model_name": "Qwen-2.5-1.5B-Instruct-Hybrid",
-        "url_link": "https://huggingface.co/amd/Qwen2.5-1.5B-Instruct-awq-uint4-asym-g128-lmhead-g32-fp16-onnx-hybrid"
+        "Recipe": "oga-hybrid",
+        "Size (GB)": 2.08
     },
-    {
+    "DeepSeek-R1-Distill-Llama-8B-Hybrid": {
+        "Checkpoint": "amd/DeepSeek-R1-Distill-Llama-8B-awq-asym-uint4-g128-lmhead-onnx-hybrid",
         "category": "Ryzen AI Hybrid (NPU+GPU)",
-        "model_name": "DeepSeek-R1-Distill-Llama-8B-Hybrid",
-        "url_link": "https://huggingface.co/amd/DeepSeek-R1-Distill-Llama-8B-awq-asym-uint4-g128-lmhead-onnx-hybrid"
+        "Recipe": "oga-hybrid",
+        "Labels": "reasoning",
+        "Size (GB)": 8.45
     },
-    {
+    "Mistral-7B-v0.3-Instruct-Hybrid": {
+        "Checkpoint": "amd/Mistral-7B-Instruct-v0.3-awq-g128-int4-asym-fp16-onnx-hybrid",
         "category": "Ryzen AI Hybrid (NPU+GPU)",
-        "model_name": "Mistral-7B-v0.3-Instruct-Hybrid",
-        "url_link": "https://huggingface.co/amd/Mistral-7B-Instruct-v0.3-awq-g128-int4-asym-fp16-onnx-hybrid"
+        "Recipe": "oga-hybrid",
+        "Size (GB)": 7.31
     },
-    {
+    "Llama-3.1-8B-Instruct-Hybrid": {
+        "Checkpoint": "amd/Llama-3.1-8B-Instruct-awq-asym-uint4-g128-lmhead-onnx-hybrid",
         "category": "Ryzen AI Hybrid (NPU+GPU)",
-        "model_name": "Llama-3.1-8B-Instruct-Hybrid",
-        "url_link": "https://huggingface.co/amd/Llama-3.1-8B-Instruct-awq-asym-uint4-g128-lmhead-onnx-hybrid"
+        "Recipe": "oga-hybrid",
+        "Size (GB)": 8.47
     },
-    {
+    "Llama-xLAM-2-8b-fc-r-Hybrid": {
+        "Checkpoint": "amd/Llama-xLAM-2-8b-fc-r-awq-g128-int4-asym-bfp16-onnx-hybrid",
         "category": "Ryzen AI Hybrid (NPU+GPU)",
-        "model_name": "Llama-xLAM-2-8b-fc-r-Hybrid",
-        "url_link": "https://huggingface.co/amd/Llama-xLAM-2-8b-fc-r-awq-g128-int4-asym-bfp16-onnx-hybrid"
+        "Recipe": "oga-hybrid",
+        "Size (GB)": 8.47
     },
-    {
+    "Qwen-2.5-7B-Instruct-NPU": {
+        "Checkpoint": "amd/Qwen2.5-7B-Instruct-awq-g128-int4-asym-bf16-onnx-ryzen-strix",
         "category": "Ryzen AI NPU",
-        "model_name": "Qwen-2.5-7B-Instruct-NPU",
-        "url_link": "https://huggingface.co/amd/Qwen2.5-7B-Instruct-awq-g128-int4-asym-bf16-onnx-ryzen-strix"
+        "Recipe": "oga-npu",
+        "Size (GB)": 10.14
     },
-    {
+    "Qwen-2.5-1.5B-Instruct-NPU": {
+        "Checkpoint": "amd/Qwen2.5-1.5B-Instruct-awq-g128-int4-asym-bf16-onnx-ryzen-strix",
         "category": "Ryzen AI NPU",
-        "model_name": "Qwen-2.5-1.5B-Instruct-NPU",
-        "url_link": "https://huggingface.co/amd/Qwen2.5-1.5B-Instruct-awq-g128-int4-asym-bf16-onnx-ryzen-strix"
+        "Recipe": "oga-npu",
+        "Size (GB)": 2.89
     },
-    {
+    "DeepSeek-R1-Distill-Llama-8B-NPU": {
+        "Checkpoint": "amd/DeepSeek-R1-Distill-Llama-8B-awq-g128-int4-asym-bf16-onnx-ryzen-strix",
         "category": "Ryzen AI NPU",
-        "model_name": "DeepSeek-R1-Distill-Llama-8B-NPU",
-        "url_link": "https://huggingface.co/amd/DeepSeek-R1-Distill-Llama-8B-awq-g128-int4-asym-bf16-onnx-ryzen-strix"
+        "Recipe": "oga-npu",
+        "Size (GB)": 10.63
     },
-    {
+    "Mistral-7B-v0.3-Instruct-NPU": {
+        "Checkpoint": "amd/Mistral-7B-Instruct-v0.3-awq-g128-int4-asym-bf16-onnx-ryzen-strix",
         "category": "Ryzen AI NPU",
-        "model_name": "Mistral-7B-v0.3-Instruct-NPU",
-        "url_link": "https://huggingface.co/amd/Mistral-7B-Instruct-v0.3-awq-g128-int4-asym-bf16-onnx-ryzen-strix"
+        "Recipe": "oga-npu",
+        "Size (GB)": 11.75
     },
-    {
+    "Phi-3.5-Mini-Instruct-NPU": {
+        "Checkpoint": "amd/Phi-3.5-mini-instruct-awq-g128-int4-asym-bf16-onnx-ryzen-strix",
         "category": "Ryzen AI NPU",
-        "model_name": "Phi-3.5-Mini-Instruct-NPU",
-        "url_link": "https://huggingface.co/amd/Phi-3.5-mini-instruct-awq-g128-int4-asym-bf16-onnx-ryzen-strix"
+        "Recipe": "oga-npu",
+        "Size (GB)": 4.18
     },
-    {
+    "Qwen3-8b-FLM": {
+        "Checkpoint": "qwen3:8b",
         "category": "FastFlowLM (NPU)",
-        "model_name": "Gemma-3-4b-it-FLM",
-        "url_link": null
+        "Recipe": "flm",
+        "Labels": "reasoning",
+        "Size (GB)": 5.57
     },
-    {
+    "Llama-3.2-1B-FLM": {
+        "Checkpoint": "llama3.2:1b",
         "category": "FastFlowLM (NPU)",
-        "model_name": "Qwen3-4B-Instruct-2507-FLM",
-        "url_link": null
+        "Recipe": "flm",
+        "Size (GB)": 1.21
     },
-    {
+    "Llama-3.2-3B-FLM": {
+        "Checkpoint": "llama3.2:3b",
         "category": "FastFlowLM (NPU)",
-        "model_name": "Qwen3-8b-FLM",
-        "url_link": null
+        "Recipe": "flm",
+        "Size (GB)": 2.62
     },
-    {
+    "Llama-3.1-8B-FLM": {
+        "Checkpoint": "llama3.1:8b",
         "category": "FastFlowLM (NPU)",
-        "model_name": "Llama-3.2-1B-FLM",
-        "url_link": null
+        "Recipe": "flm",
+        "Size (GB)": 5.36
     },
-    {
+    "gpt-oss-20b-FLM": {
+        "Checkpoint": "gpt-oss:20b",
         "category": "FastFlowLM (NPU)",
-        "model_name": "Llama-3.2-3B-FLM",
-        "url_link": null
+        "Recipe": "flm",
+        "Size (GB)": 13.4
     },
-    {
-        "category": "FastFlowLM (NPU)",
-        "model_name": "Llama-3.1-8B-FLM",
-        "url_link": null
-    },
-    {
-        "category": "FastFlowLM (NPU)",
-        "model_name": "gpt-oss-20b-FLM",
-        "url_link": null
-    },
-    {
+    "Qwen2.5-0.5B-Instruct-CPU": {
+        "Checkpoint": "amd/Qwen2.5-0.5B-Instruct-quantized_int4-float16-cpu-onnx",
         "category": "CPU",
-        "model_name": "Qwen2.5-0.5B-Instruct-CPU",
-        "url_link": "https://huggingface.co/amd/Qwen2.5-0.5B-Instruct-quantized_int4-float16-cpu-onnx"
+        "Recipe": "oga-cpu",
+        "Size (GB)": 0.77
     },
-    {
+    "Phi-3-Mini-Instruct-CPU": {
+        "Checkpoint": "amd/Phi-3-mini-4k-instruct_int4_float16_onnx_cpu",
         "category": "CPU",
-        "model_name": "Phi-3-Mini-Instruct-CPU",
-        "url_link": "https://huggingface.co/amd/Phi-3-mini-4k-instruct_int4_float16_onnx_cpu"
+        "Recipe": "oga-cpu",
+        "Size (GB)": 2.23
     },
-    {
+    "Qwen-1.5-7B-Chat-CPU": {
+        "Checkpoint": "amd/Qwen1.5-7B-Chat_uint4_asym_g128_float16_onnx_cpu",
         "category": "CPU",
-        "model_name": "Qwen-1.5-7B-Chat-CPU",
-        "url_link": "https://huggingface.co/amd/Qwen1.5-7B-Chat_uint4_asym_g128_float16_onnx_cpu"
+        "Recipe": "oga-cpu",
+        "Size (GB)": 5.89
     },
-    {
+    "DeepSeek-R1-Distill-Llama-8B-CPU": {
+        "Checkpoint": "amd/DeepSeek-R1-Distill-Llama-8B-awq-asym-uint4-g128-lmhead-onnx-cpu",
         "category": "CPU",
-        "model_name": "DeepSeek-R1-Distill-Llama-8B-CPU",
-        "url_link": "https://huggingface.co/amd/DeepSeek-R1-Distill-Llama-8B-awq-asym-uint4-g128-lmhead-onnx-cpu"
+        "Recipe": "oga-cpu",
+        "Labels": "reasoning",
+        "Size (GB)": 5.78
     },
-    {
+    "DeepSeek-R1-Distill-Qwen-7B-CPU": {
+        "Checkpoint": "amd/DeepSeek-R1-Distill-Llama-8B-awq-asym-uint4-g128-lmhead-onnx-cpu",
         "category": "CPU",
-        "model_name": "DeepSeek-R1-Distill-Qwen-7B-CPU",
-        "url_link": "https://huggingface.co/amd/DeepSeek-R1-Distill-Llama-8B-awq-asym-uint4-g128-lmhead-onnx-cpu"
+        "Recipe": "oga-cpu",
+        "Labels": "reasoning",
+        "Size (GB)": 5.78
     }
-]
+}

@@ -7,6 +7,7 @@ MODEL_NAME = "Llama-xLAM-2-8b-fc-r-Hybrid"
 PROMPT_FILE_PATH = "C:/Users/debra/lemonade_llm/prompts/test_prompts.csv" #Supports .json, .csv; 
 #csv file should be setup with both 'prompt' and 'system_instruction' columns
 #.json file should be a list of dictionaries with 'prompt' and 'system_instruction' keys for each dictionary
+OUTPUT_FILE_PATH = "C:/Users/debra/lemonade_llm/prompts/test_responses.csv" #.json file to save output to
 
 # Put in your own model parameters here
 #TOKENIZER = None 

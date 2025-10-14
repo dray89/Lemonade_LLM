@@ -96,7 +96,7 @@ class UserConfig(BaseSettings):
     """
     MODEL_NAME: str
     PROMPT_FILE_PATH: str | bytes | os.PathLike
-
+    OUTPUT_FILE_PATH: str | bytes | os.PathLike
     # Put in your own model parameters here
     TEMPERATURE: float
     TOP_P: float

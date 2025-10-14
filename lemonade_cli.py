@@ -1,5 +1,5 @@
 import subprocess
-from typing import Optional. List
+from typing import Optional, List
 
 class LemonadeCLI:
     def __init__(self):
@@ -28,50 +28,34 @@ class LemonadeCLI:
             command.append(arg)
 
         try:
-            result = subprocess.run(command, capture_output = True, text=True, timeout=300)
-            return result
+            return subprocess.run(command, capture_output = True, text=True, timeout=300)
 
         except Exception as e:
             raise e
 
     def serve(self):
-        result = self.run_subprocess("serve")
-        if result:
-            return self.check_result(result)
+        return self.run_subprocess("serve")
 
     @property
     def server_running(self):
-        result = self.run_subprocess("status")
-        return self.check_result(result)
+        return self.check_result(self.run_subprocess("status"))
 
     def stop_server(self):
-        result = self.run_subprocess("stop")
-        if result:
-            return self.check_result(result)
-        else:
-            return False
+        return self.check_result(self.run_subprocess("stop"))
 
     def delete_model(self, model_name):
-        result = self.run_subprocess("delete", model_name)
-        if result:
-            return self.check_result(result)
-        else:
-            return False
+        return self.check_result(self.run_subprocess("delete", model_name))
 
     def chat(self, model_name):
-        result = self.run_subprocess("run", model_name)
-        if result:
-            return self.check_result(result)
-        else:
-            return False
+        return self.check_result(self.run_subprocess("run", model_name))    
 
     def model_exists(self, model_name: str):
         '''Check if the model is available in lemonade-server-dev.'''
         available_models = self.all_server_models()
-        if not self.check_result(available_models):
+        if available_models:
+            return model_name in available_models
+        else:
             return False
-
-        return model_name in available_models
 
     def model_downloaded(self, model_name: str):
         '''Check if the model is downloaded in lemonade-server-dev.'''
@@ -92,8 +76,12 @@ class LemonadeCLI:
     def all_server_models(self):
         '''List all models in lemonade-server-dev.'''
         result = self.run_subprocess("list")
-        if self.check_result(result):
-            return result
+
+        if not self.check_result(result):
+            return False 
+
+        if hasattr(result, "stdout"):
+            return self._parse_model_list(result.stdout)
         else:
             return False
 
@@ -103,7 +91,7 @@ class LemonadeCLI:
         else:
             return True
 
-    def _parse_model_list(self, model_list):
+    def _parse_model_list(self, model_list, downloaded_only = False):
         lines = model_list.strip().split("\n")
         if len(lines) < 3:
             return []
@@ -118,7 +106,10 @@ class LemonadeCLI:
             model_name = parts[0]
             downloaded = parts[1]
                 
-            if downloaded == "Yes":
+            if not downloaded_only:
+                available_models.append(model_name)
+
+            elif downloaded == "Yes":
                 available_models.append(model_name)
 
         return available_models
@@ -140,13 +131,10 @@ class LemonadeCLI:
         Qwen-2.5-7B-Instruct-NPU             Yes           -
         
         """
-        result = self.all_server_models() 
-
-        if not self.check_result(result):
-            return []
+        result = self.run_subprocess("list")
 
         try:
-            available_models = self._parse_model_list(result.stdout)
+            available_models = self._parse_model_list(result.stdout, downloaded_only = True)
             return available_models
 
         except Exception as e:

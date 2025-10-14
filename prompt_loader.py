@@ -32,10 +32,17 @@ class PromptLoader:
             prompt_file_path = Path(prompt_file_path)
 
             if extension == '.json':
-                return self._load_json(prompt_file_path)
+                prompts = self._load_json(prompt_file_path)
 
             elif extension == '.csv':
-                return self._load_csv(prompt_file_path)
+                prompts = self._load_csv(prompt_file_path)
+
+            if isinstance(prompts, pd.DataFrame):
+                return prompts.to_dict(orient='records')
+            elif isinstance(prompts, dict):
+                return [prompts]
+            else:
+                return ValueError("Prompts should be a dict.")
 
         except FileNotFoundError as e:
             raise FileNotFoundError(f"Line No: 45 in lemonade_api.py:" 
@@ -66,9 +73,7 @@ class PromptLoader:
         with open(prompt_file_path, "rb") as f:
             raw_data = f.read()
             result = detect(raw_data)
-            print(result)
         try:
-            print(f"Detected encoding for {prompt_file_path}: {result['encoding']}")
 
             return pd.read_csv(prompt_file_path, encoding=result['encoding'])
 

@@ -203,162 +203,64 @@ def run_demos():
         # quotes_df = pd.DataFrame(quotes_data)
         # quotes_df.to_csv('scraped_quotes.csv')
 
-def main():
-    """Parses command-line arguments and runs the scraper in CLI mode.
-
-    This function is executed when the script is run with command-line
-    arguments.
-    """
-    parser = argparse.ArgumentParser(
-        description="A versatile web scraping toolkit.",
-        formatter_class=argparse.RawTextHelpFormatter,
-        epilog="""
------------------------------------------------------------------------
-Usage Examples:
-
-  To run the built-in demos (no arguments needed):
-    python web_scraper_toolkit.py
-
------------------------------------------------------------------------
-"""
-    )
-    # Core arguments
-    parser.add_argument('--url', required=True, help='The URL to scrape.')
-    parser.add_argument('--out', default='scraped_data.csv', help='Path for the output CSV file.')
-    parser.add_argument('--headers', help='Optional path to a JSON file with custom request headers.')
-    parser.add_argument('--mode', choices=['table', 'custom'], required=True, 
-                        help="The scraping mode to use:\n"
-                             "  'table'  - Scrape structured HTML tables. Requires --index. \n"
-                             "  'custom' - Scrape custom data using CSS selectors. Requires --parent and --child. ")
-
-    # Arguments for 'table' mode
-    parser.add_argument('--index', type=int, default=0, help="Index of the HTML table to scrape (for 'table' mode).")
-
-    # Arguments for 'custom' mode
-    parser.add_argument('--parent', help="CSS selector for the parent/container elements (for 'custom' mode).")
-    parser.add_argument('--child', action='append', 
-                        help="Child selector in 'key:selector' format. Can be specified multiple times (for 'custom' mode).")
-
-    args = parser.parse_args()
-
-    # Initialize the scraper
-    scraper = Scraper(args.url, headers_path=args.headers)
-    
-    if args.mode == 'table':
-        print(f"\n--- Scraping in 'table' mode ---")
-        all_tables = scraper.get_all_tables_as_dfs()
-
-        if all_tables:
-            if args.index < len(all_tables):
-                table_to_save = all_tables[args.index]
-                table_to_save.to_csv(args.out, index=False)
-                print(f"\nSuccessfully saved table at index {args.index} to '{args.out}'")
-            else:
-                print(f"Error: Table index {args.index} is out of range. Only {len(all_tables)} tables were found.")
-        else:
-            print("No tables found to save.")
-
-    elif args.mode == 'custom':
-        # Validate that required arguments for custom mode are present
-        if not args.parent or not args.child:
-            parser.error("--parent and --child are required for 'custom' mode.")
-            return
-
-        print(f"\n--- Scraping in 'custom' mode ---")
-        try:
-            child_selectors = dict(item.split(':', 1) for item in args.child)
-        except ValueError:
-            print("Error: Invalid format for --child argument. Use 'key:selector'.")
-            return
-
-        custom_data = scraper.extract_custom_data(args.parent, child_selectors)
-        if custom_data:
-            df = pd.DataFrame(custom_data)
-            df.to_csv(args.out, index=False)
-            print(f"\nSuccessfully saved {len(custom_data)} items to '{args.out}'")
-        else:
-            print("No data extracted to save.")
-
-
-
 def scrape_lemonade_models():
-    """Scrape category, model_name, and url_link from the Lemonade Server Models page."""
+    """Scrape model data from the Lemonade Server Models page."""
     url = "https://lemonade-server.ai/docs/server/server_models/"
     scraper = Scraper(url)
 
-    # Step 1: Extract categories
     soup = scraper.get_soup()
     if not soup:
-        print("Failed to fetch the webpage.")
+        print("Error: Unable to retrieve content from the Lemonade models page.")
         return
-    
-    model_info = scraper.get_all_tables_as_dfs()
-    model_info = model_info.to_dict()
 
-    write_models_to_json(model_info)
+    models_dict = {}
 
-def extract_categories(soup):
-    categories = []
-    for category in soup.select("h3[id]"):
-        categories.append({
-            "category": category.text.strip(),
-            "category_id": category["id"]  # Capture the ID for matching
-        })
-    return categories
+    # Find all details elements (each contains summary + table)
+    details_elements = soup.find_all('details')
 
-def extract_model_info(soup):
-    """
-    Extract model information from details elements under H3 categories.
-
-    Structure:
-        <h3>Category Name</h3>
-        <details>
-            <summary>Model Name</summary>
-            <table>Key-Value pairs (Checkpoint, Recipe, Labels, Size)</table>
-        </details>
-        <details>...</details>
-
-    Returns:
-        dict: {model_name: {"category": str, "checkpoint": str, "recipe": str,
-                           "labels": str, "size_gb": str, "hf_model_path": str}}
-    """
-    models = {}
-
-    for details in soup.select("details"):
+    for details in details_elements:
         # Extract model name from summary
-        summary = details.select_one("summary")
+        summary = details.find('summary')
+        heading = summary.find_previous("h3")
+        if heading:
+            category = heading.get_text().strip()
+
         if not summary:
             continue
-        model_name = summary.text.strip()
+        model_name = summary.get_text().strip()
 
-        # Find parent category (H3 above this details element)
-        parent_category = details.find_previous("h3")
-        category = parent_category.text.replace("\ud83d\udd25 ", "").strip() if parent_category else "Unknown"
-
-        # Extract table data (Checkpoint, Recipe, Labels, Size)
-        table = details.select_one("table")
-        table_data = {}
-
+        # Extract table data
+        table = details.find('table')
         if not table:
-            continue # Skip if no table found
+            continue
 
-        rows = table.find_all("tr")
+        model_data = {}
+        rows = table.find_all('tr')
+
         for row in rows[1:]:  # Skip header row
-            cells = row.find_all("td")
+            cells = row.find_all('td')
             if len(cells) == 2:
-                key = cells[0].text.strip()
-                value = cells[1].text.strip()
-                table_data[key] = value
+                key = cells[0].get_text().strip()
+                value_cell = cells[1]
 
-        # Extract HuggingFace URL link if present
-        url_link = details.select_one("a[href*='huggingface.co']")
+                # Extract text (handling links)
+                value = value_cell.get_text().strip()
 
-        models[model_name] = {
-            "category": category,
-            "hf_model_path": url_link["href"] if url_link else None
-        }.update(table_data)
+                # Convert Size (GB) to float
+                if key == "Size (GB)":
+                    try:
+                        value = float(value)
+                    except ValueError:
+                        pass
 
-    return models
+                model_data[key] = value
+                model_data["category"] = category
+
+        models_dict[model_name] = model_data
+
+    write_models_to_json(models_dict)
+    return models_dict
+
 
 def write_models_to_json(models):
     """Write scraped model data to JSON file.
@@ -366,7 +268,7 @@ def write_models_to_json(models):
     Args:
         models (dict): Dictionary of model information
     """
-    output_path = "models/lemonade_models.json"
+    output_path = "models/lemonade_models_test.json"
 
     # Ensure models directory exists
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
