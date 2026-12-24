@@ -29,9 +29,12 @@ class LemonadeApi:
 
     def _get_model_info(self):
         try:
-            with open("lemonade_models.json", 'r') as f:
+
+            with open("./models/lemonade_models.json", 'r') as f:
                 model_info = json.load(f)
+            print(f"Loaded model info for models: {list(model_info.keys())}")
             return model_info
+
         except FileNotFoundError as e:
             raise FileNotFoundError(f"File lemonade_models.json not found: {e}")
         except json.JSONDecodeError as e:
@@ -45,6 +48,7 @@ class LemonadeApi:
         model_path = model_info.get(self.model_name, {}).get("Checkpoint", "")
         if not model_path:
             raise ValueError(f"Model path for {self.model_name} not found in lemonade_models.json")
+        print(f"Retrieved checkpoint for model {self.model_name}: {model_path}")
         return model_path
 
     def _get_recipe(self):
@@ -55,7 +59,7 @@ class LemonadeApi:
             return 
 
         #possible_recipes = ['hf-cpu', 'hf-dgpu', 'oga-cpu', 'oga-hybrid', 'oga-npu']
-
+        print(f"Retrieved recipe for model {self.model_name}: {recipe}")
         return recipe
 
     def _check_model_compatibility(self, recipe: str):
@@ -67,22 +71,33 @@ class LemonadeApi:
             return 
 
         available = []
-        for key in device_info:
-            if not "available" in list(device_info[key].keys()):
+        for key, value in device_info.items():
+            if type(value) is not dict:
+                inner = value[0]
+            else:
+                inner = value
+
+            if not "available" in list(inner.keys()):
                 continue
 
-            if device_info[key]['available'] == True:
+            if inner.get("available") == True:
                 available.append(key)
+            else:
+                continue
 
-        for key in available:
-            if not "inference_engines" in list(device_info[key].keys()):
+            print(f"Determining model compatibility.")
+  
+            if not "inference_engines" in list(inner.keys()):
                 continue 
 
-            for engine, value in device_info[key]['inference_engines'].items():
+            for engine, value in inner['inference_engines'].items():
+
                 if engine in recipe and value['available'] == True:
                     return True
+
                 elif engine in recipe and value['available'] == False:
                     return value['error']
+        
 
         return False
 
@@ -110,13 +125,14 @@ class LemonadeApi:
                     engines.append(engine)
 
             return_dict[key] = engines
-
+        print(f"Compatible recipes for this system: {return_dict}")
         return return_dict
 
     def compute_generation_budget(self, max_length_override: int = 60000, buffer:int =128):
         """
         Compute the maximum number of new tokens that can be generated.
         """
+        print("Computing generation budget...")
         if "search" not in self.genai_config:
             #insert logging error here to investigate abnormal genai_config structure
             return 2048  # Default value if 'search' key is missing
@@ -158,11 +174,11 @@ class LemonadeApi:
         if not model_exists:
             print(f"Model {model_name} does not exist in lemonade-server-dev. Available models are: {self.cli_manager.all_server_models()}")
             return False, False
-
+        '''
         model_downloaded = self.cli_manager.model_downloaded(model_name)
         if not model_downloaded:
             self.cli_manager.pull_model(model_name)
-
+        '''
         recipe = self._get_recipe()
         compatibility = self._check_model_compatibility(recipe)
 
@@ -177,6 +193,7 @@ class LemonadeApi:
         checkpoint = self._get_checkpoint()
 
         try:
+            print(f"Loading model {model_name} from checkpoint {checkpoint} with recipe {recipe}.")
             model, tokenizer = from_pretrained(
                                         checkpoint, recipe = recipe
                                             )
@@ -222,7 +239,7 @@ class LemonadeApi:
             except Exception as e:
                 raise RuntimeError(f"Error formatting prompt: {e}")
 
-   
+        print(f"Formatted {len(formatted_prompts)} prompts.")
         return formatted_prompts
 
     def generate_response(self, return_tensors: Optional[str] = "pt"):
@@ -262,6 +279,7 @@ class LemonadeApi:
 
     def write_response(self, output_file_path: str | bytes | os.PathLike):
         '''Write the response to a file.'''
+        print(f"Writing response to file: {output_file_path}")
         if not self.response:
             raise ValueError("No response to write. Generate a response first.")
         try:

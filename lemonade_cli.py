@@ -1,5 +1,6 @@
 import subprocess
 from typing import Optional, List
+from types import SimpleNamespace
 
 class LemonadeCLI:
     def __init__(self):
@@ -28,7 +29,16 @@ class LemonadeCLI:
             command.append(arg)
 
         try:
-            return subprocess.run(command, capture_output = True, text=True, timeout=300)
+            process = subprocess.Popen(command, stdout=subprocess.PIPE,
+                                  stderr=subprocess.STDOUT, text=True, bufsize=1)
+
+            output_lines = []
+            for line in process.stdout:
+                print(line, end='')  # Print each line as it is received
+                output_lines.append(line)
+
+            process.wait(timeout=300)  # Wait for the process to complete
+            return SimpleNamespace(returncode=process.returncode, stdout=''.join(output_lines), stderr="")
 
         except Exception as e:
             raise e
